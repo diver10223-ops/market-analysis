@@ -9,8 +9,9 @@ def main():
     client = genai.Client(api_key=api_key)
     prompt = "请执行当前的A股日内循环分析任务，并生成正式的分析报告。"
     
+    # 将模型名称更新为 gemini-3.6-flash
     response = client.models.generate_content(
-        model='gemini-2.5-flash',
+        model='gemini-3.6-flash',
         contents=prompt,
         config={
             'system_instruction': '你是一个专业的A股日内循环分析系统。严格遵循盘前、午盘、盘后逻辑...',
